@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Personal Information</title>
+    <link rel="icon" href="img/bestlink.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --sidebar-bg: #1e2532;
+            --active-blue: #2563eb;
+            --bg-light: #f3f4f6;
+            --text-dark: #1f2937;
+            --text-gray: #6b7280;
+            --card-gold: #fbbf24;
+            --alert-bg: #fff7ed;
+            --alert-text: #c2410c;
+            --alert-border: #fed7aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px;
+            background-color: var(--sidebar-bg);
+            color: #9ca3af;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+            flex-shrink: 0;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow-y: auto;
+            animation: fadeInPage 0.3s ease-out;
+        }
+
+        .form-input[readonly],
+        .form-input:disabled {
+            background-color: #e5e7eb;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        .brand {
+            padding: 0 20px 30px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .menu-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 10px 25px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .breadcrumbs {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+            width: 100%;
+            color: var(--text-gray);
+        }
+
+        .support-btn {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: 0.2s;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .support-btn:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .menu-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            text-decoration: none;
+            color: #9ca3af;
+        }
+
+        .menu-item:hover {
+            color: white;
+        }
+
+        .menu-item.active {
+            background-color: var(--active-blue);
+            color: white;
+            border-right: 4px solid var(--card-gold);
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            animation: fadeInPage 0.3s ease-out;
+        }
+
+        @keyframes fadeInPage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .user-profile {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--active-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            overflow: hidden;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        /* --- Specific Page Styles --- */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background-color: white;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            color: var(--text-dark);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--active-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .grid-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-footer {
+            display: flex;
+            justify-content: flex-end;
+            /* Right align for update page */
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--active-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: #f3f4f6;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e5e7eb;
+        }
+
+        .read-only-field {
+            background-color: #f3f4f6;
+            color: #6b7280;
+            cursor: not-allowed;
+        }
+
+        /* Profile Dropdown Styles */
+        .user-profile {
+            margin-left: auto;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 150px;
+            display: none;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Profile Update Section */
+        .profile-upload-section {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .update-avatar-preview {
+            width: 180px;
+            height: 180px;
+            border-radius: 12px;
+            border: 3px solid #e5e7eb;
+            overflow: hidden;
+            background-color: #f3f4f6;
+        }
+
+        .update-avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 20%;
+        }
+
+        /* Custom File Upload Styles */
+        .custum-file-upload {
+            height: 100px;
+            width: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #e8e8e8;
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0px 8px 25px -8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .custum-file-upload:hover {
+            border-color: var(--active-blue);
+            background-color: #eff6ff;
+            transform: translateY(-2px);
+            box-shadow: 0px 12px 35px -8px rgba(37, 99, 235, 0.2);
+        }
+
+        .custum-file-upload.has-image {
+            border-color: var(--success-green);
+            background-color: transparent;
+            padding: 0;
+        }
+
+        .custum-file-upload .upload-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: opacity 0.3s ease;
+        }
+
+        .custum-file-upload.has-image .upload-content {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .custum-file-upload .icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custum-file-upload .icon svg {
+            height: 20px;
+            fill: #9ca3af;
+            transition: fill 0.3s ease;
+        }
+
+        .custum-file-upload:hover .icon svg {
+            fill: var(--active-blue);
+        }
+
+        .custum-file-upload .text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custum-file-upload .text span {
+            font-weight: 500;
+            color: #6b7280;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        /* From Uiverse.io by janisar-hyder - Animated Upload Button */
+        .content__item {
+            width: auto;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            position: relative;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .button {
+            pointer-events: auto;
+            cursor: pointer;
+            background: #e7e7e7;
+            border: none;
+            padding: 0.5rem 1rem;
+            /* Reduced from 0.8rem 1.5rem */
+            margin: 0;
+            font-family: inherit;
+            font-size: 0.8rem;
+            /* Reduced from 0.9rem */
+            position: relative;
+            display: inline-block;
+        }
+
+        .button::before,
+        .button::after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .button--pan {
+            font-family: aktiv-grotesk-extended, sans-serif;
+            font-weight: 700;
+            border: 2px solid #000;
+            border-radius: 3rem;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .button--pan span {
+            position: relative;
+            mix-blend-mode: difference;
+        }
+
+        .button--pan::before {
+            content: "";
+            background: #000;
+            transition: transform 0.3s cubic-bezier(0.7, 0, 0.2, 1);
+        }
+
+        .button--pan:hover::before {
+            transform: translate3d(0, -100%, 0);
+        }
+
+        .content__item input[type="file"] {
+            display: none;
+        }
+
+        /* Phone Input Component Styles */
+        .phone-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background-color: white;
+            transition: 0.2s;
+            overflow: hidden;
+        }
+
+        .phone-input-wrapper:focus-within {
+            border-color: var(--active-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .phone-input-prefix {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            border-right: 1px solid #e5e7eb;
+            background: transparent;
+            padding: 0 5px;
+            position: relative;
+        }
+
+        .phone-country-trigger {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            cursor: default;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            white-space: nowrap;
+            pointer-events: none;
+            /* make country selector non-clickable */
+        }
+
+        .phone-input-wrapper.error,
+        .form-input.error,
+        .form-select.error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        @keyframes shakeError {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-4px);
+            }
+
+            75% {
+                transform: translateX(4px);
+            }
+        }
+
+        .phone-input-wrapper.shake,
+        .form-input.shake,
+        .form-select.shake {
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        @keyframes shakeError {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-4px);
+            }
+
+            75% {
+                transform: translateX(4px);
+            }
+        }
+
+        .phone-input-wrapper.shake {
+            animation: shakeError 0.4s ease-in-out;
+        }
+
+        .phone-country-code {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .phone-country-dial {
+            font-size: 0.8rem;
+            color: var(--text-gray);
+        }
+
+        .phone-country-panel {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 6px;
+            width: 260px;
+            max-height: 280px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.25);
+            padding: 8px;
+            z-index: 60;
+            display: none;
+        }
+
+        .phone-country-panel.show {
+            display: block;
+        }
+
+        .phone-country-search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 6px;
+        }
+
+        .phone-country-search input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.8rem;
+            width: 100%;
+            color: var(--text-dark);
+        }
+
+        .phone-country-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .phone-country-item {
+            padding: 6px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .phone-country-item span:last-child {
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .phone-country-item:hover {
+            background: #eff6ff;
+        }
+
+        .phone-country-item.active {
+            background: var(--active-blue);
+            color: white;
+        }
+
+        .phone-country-item.active span:last-child {
+            color: #e5edff;
+        }
+
+        .phone-input-wrapper input {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            background: transparent;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            outline: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="brand">
+            Student Information<br>Management<br>
+            <span id="admin-panel-indicator"
+                style="font-size: 0.8rem; opacity: 0.7; font-weight: 400; display: none;">Registrar Panel</span>
+        </div>
+
+        <a href="Student Profile Reg.html" class="menu-item">
+            <i class="fa-solid fa-user-plus"></i> Student Profile<br>Registration
+        </a>
+        <a href="Student Profile Info Update.html" class="menu-item active">
+            <i class="fa-solid fa-edit"></i> Update Personal<br>Information
+        </a>
+        <a href="Academic Records.html" class="menu-item">
+            <i class="fa-solid fa-file-alt"></i> Academic Records
+        </a>
+        <a href="Student Profile ID.html" class="menu-item">
+            <i class="fa-solid fa-id-card"></i> Student ID Generation
+        </a>
+
+        <div class="menu-category admin-only" style="display: none;">Registrar Only</div>
+        <a href="Student Status Tracking.html" class="menu-item admin-only " style="display: none;">
+            <i class="fa-solid fa-chart-line"></i> Student Status Tracking
+        </a>
+        <a href="Student List.html" class="menu-item admin-only " style="display: none;">
+            <i class="fa-solid fa-list-check"></i> Students List
+        </a>
+    </nav>
+
+    <main class="main-content">
+        <div class="breadcrumbs">
+            Registration / Update Personal Information
+
+            <div class="user-profile" id="userAvatarBtn">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="dropdown-item">Profile</div>
+                    <div class="dropdown-item">Settings</div>
+
+                </div>
+            </div>
+        </div>
+
+        <h1 class="page-title">Update Personal Information: <span id="studentNameDisplay"
+                style="color: var(--active-blue);">...</span></h1>
+        <p class="subtitle">Search and modify student records efficiently.</p>
+
+        <div class="profile-upload-section">
+            <div class="update-avatar-preview">
+                <img src="" id="photoPreview">
+            </div>
+            <div class="upload-controls">
+                <div class="section-title" style="margin-top: 0; margin-bottom: 5px;">Profile Picture</div>
+                <div class="content__item">
+                    <button class="button button--pan" type="button"
+                        onclick="document.getElementById('photoInput').click()">
+                        <span>Upload</span>
+                    </button>
+                    <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                </div>
+                <p style="font-size: 0.75rem; color: #9ca3af; margin-top: 10px;">Upload a professional photo for the ID
+                    card.</p>
+            </div>
+        </div>
+
+        <form id="updateForm">
+            <!-- Student Information Section -->
+            <div class="section-title">Student Information</div>
+
+            <div class="form-group">
+                <label class="form-label">Student ID <span
+                        style="font-size: 0.8rem; color: #9ca3af;">(Auto-generated)</span></label>
+                <input type="text" class="form-input read-only-field" id="studentId" readonly>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Full Name <span style="color: #ef4444;">*</span></label>
+                <input type="text" class="form-input" id="fullName" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Birthdate <span style="color: #ef4444;">*</span></label>
+                <input type="date" class="form-input" id="birthdate" required>
+            </div>
+
+            <div class="grid-row">
+                <div class="form-group">
+                    <label class="form-label">Contact Number <span style="color: #ef4444;">*</span></label>
+                    <div class="phone-input-wrapper">
+                        <div class="phone-input-prefix">
+                            <div class="phone-country-trigger">
+                                <span class="phone-country-code">PH</span>
+                                <span class="phone-country-dial">+63</span>
+                            </div>
+                        </div>
+                        <input type="tel" id="contactNumber" placeholder="9XXXXXXXXX" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email <span style="color: #ef4444;">*</span></label>
+                    <input type="email" class="form-input" id="email" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Address <span style="color: #ef4444;">*</span></label>
+                <input type="text" class="form-input" id="address" required>
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 30px 0;">
+
+            <!-- Program Details Section -->
+            <div class="section-title">Program Details</div>
+
+            <div class="form-group">
+                <label class="form-label">Program / Course <span style="color: #ef4444;">*</span></label>
+                <select class="form-input" id="program">
+                    <option value="BS Computer Science">BS Computer Science</option>
+                    <option value="BS Information Technology">BS Information Technology</option>
+                    <option value="BS Information Systems">BS Information Systems</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Year Level <span style="color: #ef4444;">*</span></label>
+                <select class="form-input" id="yearLevel">
+                    <option value="1st Year" selected>1st Year</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Admission Date</label>
+                <input type="date" class="form-input" id="admissionDate">
+            </div>
+
+            <div class="btn-footer">
+                <button type="button" class="btn btn-secondary" onclick="window.location.reload()">Reset
+                    Changes</button>
+                <button type="submit" class="btn btn-primary">Save Changes <i class="fa-solid fa-floppy-disk"
+                        style="font-size: 0.9rem;"></i></button>
+            </div>
+
+        </form>
+    </main>
+
+    <!-- Import our Simple Database -->
+    <script src="js/admin.js"></script>
+    <script src="js/db.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const DIAL_CODE = '+63';
+
+            function digitsOnly(s) {
+                return String(s || '').replace(/\D/g, '');
+            }
+
+            function getPhoneRules() {
+                return {
+                    min: 10,
+                    max: 10,
+                    placeholder: '9XXXXXXXXX',
+                    normalizeNational: (nationalDigits) => {
+                        if (nationalDigits.startsWith('0')) nationalDigits = nationalDigits.slice(1);
+                        nationalDigits = nationalDigits.replace(/^[^9]+/, '');
+                        return nationalDigits;
+                    }
+                };
+            }
+
+            function setupPhoneInput(numberInputId) {
+                const numberEl = document.getElementById(numberInputId);
+                if (!numberEl) return;
+
+                const rules = getPhoneRules();
+
+                numberEl.setAttribute('inputmode', 'numeric');
+                numberEl.setAttribute('autocomplete', 'tel');
+                numberEl.setAttribute('pattern', '[0-9]*');
+
+                const applyRules = () => {
+                    numberEl.placeholder = rules.placeholder;
+                    numberEl.maxLength = rules.max;
+                    const cleaned = digitsOnly(numberEl.value).slice(0, rules.max);
+                    numberEl.value = cleaned;
+                };
+
+                const onInput = () => {
+                    let rawInput = numberEl.value;
+                    let cleaned = digitsOnly(rawInput);
+                    cleaned = rules.normalizeNational(cleaned);
+
+                    const wrapper = numberEl.closest('.phone-input-wrapper');
+
+                    // Visual error if it starts with an invalid digit
+                    if (rawInput.length > 0 && !rawInput.startsWith('0') && !rawInput.startsWith('9') && !rawInput.startsWith('+')) {
+                        wrapper.classList.add('error', 'shake');
+                        setTimeout(() => wrapper.classList.remove('shake'), 400);
+                    } else {
+                        wrapper.classList.remove('error');
+                    }
+
+                    cleaned = cleaned.slice(0, rules.max);
+                    numberEl.value = cleaned;
+                };
+
+                numberEl.addEventListener('input', onInput);
+                numberEl.addEventListener('paste', () => setTimeout(onInput, 0));
+
+                applyRules();
+            }
+
+            function buildStoredContactNumber(numberInputId, opts = {}) {
+                const numberEl = document.getElementById(numberInputId);
+                if (!numberEl) return '';
+
+                const rules = getPhoneRules();
+                let national = digitsOnly(numberEl.value);
+                national = rules.normalizeNational(national);
+
+                if (national.length < rules.min || national.length > rules.max || !national.startsWith('9')) {
+                    const wrapper = numberEl.closest('.phone-input-wrapper');
+                    if (wrapper) {
+                        wrapper.classList.add('error', 'shake');
+                        setTimeout(() => wrapper.classList.remove('shake'), 400);
+                    }
+                    if (!opts.silent) {
+                        showErrorPopup(
+                            'Invalid Contact Number',
+                            'For Philippines (+63), enter 10 digits starting with 9. Example: 9XXXXXXXXX (do not type the starting 0).'
+                        );
+                    }
+                    return null;
+                }
+                return `${DIAL_CODE} ${national}`;
+            }
+
+            setupPhoneInput('contactNumber');
+
+            // Common-Sense Field Validation
+            function validateField(inputEl, type) {
+                if (!inputEl) return true;
+                let isValid = true;
+                const val = inputEl.value.trim();
+
+                if (!val) {
+                    isValid = false;
+                } else {
+                    if (type === 'name') {
+                        // At least 2 words, no numbers
+                        isValid = val.split(/\s+/).length >= 2 && !/\d/.test(val);
+                    } else if (type === 'email') {
+                        // Basic email check
+                        isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+                    } else if (type === 'date') {
+                        // Realistic birthdate check
+                        const d = new Date(val);
+                        const minDate = new Date('1900-01-01');
+                        isValid = !isNaN(d.getTime()) && d >= minDate && d.getFullYear() < 2026;
+                    }
+                }
+
+                if (!isValid) {
+                    inputEl.classList.add('error');
+                    inputEl.classList.remove('shake');
+                    void inputEl.offsetWidth; // trigger reflow
+                    inputEl.classList.add('shake');
+                } else {
+                    inputEl.classList.remove('error', 'shake');
+                }
+                return isValid;
+            }
+
+            function setupFieldValidation() {
+                const fields = [
+                    { id: 'fullName', type: 'name' },
+                    { id: 'birthdate', type: 'date' },
+                    { id: 'email', type: 'email' },
+                    { id: 'address', type: 'address' }
+                ];
+                fields.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    if (el) {
+                        el.addEventListener('blur', () => validateField(el, f.type));
+                        el.addEventListener('input', () => {
+                            if (el.classList.contains('error')) el.classList.remove('error', 'shake');
+                        });
+                    }
+                });
+            }
+
+            setupFieldValidation();
+
+            // 1. Initialize DB and get data
+            window.StudentDB.init();
+
+            // Check if database is empty
+            if (window.StudentDB.isEmpty()) {
+                // Redirect to registration
+                alert('No students registered. Please register a student first.');
+                window.location.href = 'Student Profile Reg.html';
+                return;
+            }
+
+            // For this prototype, we'll grab the active student.
+            const currentStudent = window.StudentDB.getActive();
+
+            if (!currentStudent) {
+                alert('No student data found. Please register a student first.');
+                window.location.href = 'Student Profile Reg.html';
+                return;
+            }
+
+            // Check for embed mode
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('embed') === 'true') {
+                const sidebar = document.querySelector('.sidebar');
+                const breadcrumbs = document.querySelector('.breadcrumbs');
+                const mainContent = document.querySelector('body > form') || document.querySelector('body'); // Adjust selector based on structure
+
+                if (sidebar) sidebar.style.display = 'none';
+                if (breadcrumbs) breadcrumbs.style.display = 'none';
+
+                // Adjust body style for embed
+                document.body.style.display = 'block'; // Override flex
+                document.body.style.backgroundColor = 'white';
+                document.body.style.padding = '20px';
+
+                // If there's a specific container for form, adjust it
+                const formContainer = document.querySelector('.main-content'); // Assuming class name
+                if (formContainer) {
+                    formContainer.style.marginLeft = '0';
+                    formContainer.style.width = '100%';
+                    formContainer.style.padding = '0';
+                }
+            }
+
+            // Date guards: prevent impossible future / very old dates
+            const birthInput = document.getElementById('birthdate');
+            const admissionInput = document.getElementById('admissionDate');
+            const todayStr = new Date().toISOString().split('T')[0];
+            const todayDate = new Date(todayStr);
+            if (birthInput) {
+                birthInput.max = '2025-12-31';
+                birthInput.min = '1900-01-01';
+            }
+            if (admissionInput) {
+                admissionInput.max = todayStr;
+            }
+
+            // 2. Populate Form
+            document.getElementById('studentNameDisplay').textContent = currentStudent.fullName;
+            document.getElementById('studentId').value = currentStudent.id;
+            document.getElementById('fullName').value = currentStudent.fullName;
+            document.getElementById('birthdate').value = currentStudent.birthdate;
+
+            // Set contact number by splitting stored "+63 9XXXXXXXXX" and keeping only the national part
+            const contactContent = currentStudent.contactNumber || '';
+            const spaceIndex = contactContent.indexOf(' ');
+            const rulesForInitial = getPhoneRules();
+            let nationalPart = spaceIndex !== -1 ? contactContent.substring(spaceIndex + 1) : contactContent;
+            let existingNational = digitsOnly(nationalPart);
+            existingNational = rulesForInitial.normalizeNational(existingNational);
+            document.getElementById('contactNumber').value = existingNational.slice(0, rulesForInitial.max);
+
+            document.getElementById('email').value = currentStudent.email;
+            document.getElementById('address').value = currentStudent.address;
+            document.getElementById('program').value = currentStudent.program;
+            document.getElementById('yearLevel').value = currentStudent.yearLevel;
+            document.getElementById('admissionDate').value = currentStudent.admissionDate;
+            // Set initial photo preview
+            const uploadArea = document.querySelector('.content__item');
+            const previewImg = document.getElementById('photoPreview');
+
+            // Set the initial photo
+            if (currentStudent.photoUrl) {
+                previewImg.src = currentStudent.photoUrl;
+            } else {
+                previewImg.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(currentStudent.fullName);
+            }
+
+            // Apply Registrar restrictions
+            const isRegistrar = typeof checkRegistrarStatus === 'function' && checkRegistrarStatus();
+            if (!isRegistrar) {
+                const restrictedFields = ['fullName', 'birthdate', 'admissionDate', 'program', 'yearLevel'];
+                restrictedFields.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        if (el.tagName === 'SELECT') {
+                            el.disabled = true;
+                            // Adding a hidden input to ensure form submission includes this data if needed
+                            const hidden = document.createElement('input');
+                            hidden.type = 'hidden';
+                            hidden.name = el.name || id;
+                            hidden.id = id + '_hidden';
+                            hidden.value = el.value;
+                            el.parentNode.appendChild(hidden);
+                        } else {
+                            el.readOnly = true;
+                        }
+                        el.classList.add('read-only-field');
+                    }
+                });
+            }
+
+            // Track initial data for comparison
+            const initialData = {
+                fullName: currentStudent.fullName,
+                birthdate: currentStudent.birthdate,
+                contactNumber: currentStudent.contactNumber,
+                email: currentStudent.email,
+                address: currentStudent.address,
+                program: currentStudent.program,
+                yearLevel: currentStudent.yearLevel,
+                admissionDate: currentStudent.admissionDate,
+                photoUrl: currentStudent.photoUrl
+            };
+
+            const saveBtn = document.querySelector('.btn-primary');
+            saveBtn.disabled = true;
+            saveBtn.style.opacity = '0.5';
+            saveBtn.style.cursor = 'not-allowed';
+
+            // Function to check for changes
+            function checkChanges() {
+                const storedContactNumber = buildStoredContactNumber('contactNumber', { silent: true });
+                if (!storedContactNumber) {
+                    // Keep save disabled when phone is invalid
+                    saveBtn.disabled = true;
+                    saveBtn.style.opacity = '0.5';
+                    saveBtn.style.cursor = 'not-allowed';
+                    return;
+                }
+                const currentData = {
+                    fullName: document.getElementById('fullName').value,
+                    birthdate: document.getElementById('birthdate').value,
+                    contactNumber: storedContactNumber,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    program: document.getElementById('program').value,
+                    yearLevel: document.getElementById('yearLevel').value,
+                    admissionDate: document.getElementById('admissionDate').value,
+                    photoUrl: base64Photo
+                };
+
+                const hasChanges = JSON.stringify(initialData) !== JSON.stringify(currentData);
+                saveBtn.disabled = !hasChanges;
+                saveBtn.style.opacity = hasChanges ? '1' : '0.5';
+                saveBtn.style.cursor = hasChanges ? 'pointer' : 'not-allowed';
+            }
+
+            // Add listeners to all inputs
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                input.addEventListener('input', checkChanges);
+                input.addEventListener('change', checkChanges);
+            });
+
+            // Photo Preview Logic
+            const photoInput = document.getElementById('photoInput');
+            const addressInput = document.getElementById('address');
+            let base64Photo = currentStudent.photoUrl;
+
+            photoInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (event) {
+                        const tempBase64 = event.target.result;
+
+                        // Image Background Validation (Check for White Background)
+                        const img = new Image();
+                        img.onload = function () {
+                            const originalWidth = img.width;
+                            const originalHeight = img.height;
+                            const size = Math.min(originalWidth, originalHeight);
+
+                            let sx = 0;
+                            let sy = 0;
+
+                            if (originalWidth > originalHeight) {
+                                // Landscape: automatically bias crop toward the side
+                                // with more non-white pixels (likely where the person is).
+                                const analysisCanvas = document.createElement('canvas');
+                                analysisCanvas.width = originalWidth;
+                                analysisCanvas.height = originalHeight;
+                                const analysisCtx = analysisCanvas.getContext('2d', { willReadFrequently: true });
+                                analysisCtx.drawImage(img, 0, 0);
+
+                                function scoreStrip(startX, endX) {
+                                    let score = 0;
+                                    const samples = 20;
+                                    for (let i = 0; i < samples; i++) {
+                                        const x = Math.floor(startX + Math.random() * (endX - startX));
+                                        const y = Math.floor((originalHeight * 0.2) + Math.random() * (originalHeight * 0.6));
+                                        const data = analysisCtx.getImageData(x, y, 1, 1).data;
+                                        if (data[3] > 50) {
+                                            const brightness = (data[0] + data[1] + data[2]) / 3;
+                                            if (brightness < 240) score++;
+                                        }
+                                    }
+                                    return score;
+                                }
+
+                                const third = originalWidth / 3;
+                                const leftScore = scoreStrip(0, third);
+                                const centerScore = scoreStrip(third, 2 * third);
+                                const rightScore = scoreStrip(2 * third, originalWidth);
+
+                                let focusCenterX = originalWidth / 2;
+                                const maxScore = Math.max(leftScore, centerScore, rightScore);
+                                if (maxScore === leftScore) {
+                                    focusCenterX = originalWidth / 6;
+                                } else if (maxScore === rightScore) {
+                                    focusCenterX = originalWidth * 5 / 6;
+                                }
+
+                                sx = focusCenterX - size / 2;
+                                if (sx < 0) sx = 0;
+                                if (sx + size > originalWidth) sx = originalWidth - size;
+                                sy = 0;
+                            } else if (originalHeight > originalWidth) {
+                                // Portrait: bias crop slightly toward the top so the face stays visible
+                                const extra = originalHeight - size;
+                                sy = extra * 0.2;
+                                if (sy + size > originalHeight) {
+                                    sy = originalHeight - size;
+                                }
+                                sx = 0;
+                            }
+
+                            const canvas = document.createElement('canvas');
+                            canvas.width = size;
+                            canvas.height = size;
+                            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+                            ctx.drawImage(img, sx, sy, size, size, 0, 0, size, size);
+
+                            // Sample corners and mid-edges on the cropped square
+                            const pointsToCheck = [
+                                { x: 0, y: 0 },
+                                { x: canvas.width - 1, y: 0 },
+                                { x: 0, y: canvas.height - 1 },
+                                { x: canvas.width - 1, y: canvas.height - 1 },
+                                { x: Math.floor(canvas.width / 2), y: 0 },
+                                { x: 0, y: Math.floor(canvas.height / 2) }
+                            ];
+
+                            let whiteCount = 0;
+                            let checked = 0;
+                            for (let p of pointsToCheck) {
+                                const data = ctx.getImageData(p.x, p.y, 1, 1).data;
+                                if (data[3] > 50) {
+                                    checked++;
+                                    const brightness = (data[0] + data[1] + data[2]) / 3;
+                                    if (brightness > 185) {
+                                        whiteCount++;
+                                    }
+                                }
+                            }
+
+                            const whiteRatio = checked > 0 ? whiteCount / checked : 0;
+                            if (whiteRatio < 0.6) {
+                                showPhotoErrorPopup(
+                                    "Please make sure the uploaded photo has a mostly white or light background before updating.",
+                                    () => document.getElementById('photoInput') && document.getElementById('photoInput').click()
+                                );
+                                photoInput.value = "";
+                                base64Photo = currentStudent.photoUrl; // Revert to old valid photo
+                                if (currentStudent.photoUrl) {
+                                    previewImg.src = currentStudent.photoUrl;
+                                } else {
+                                    previewImg.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(currentStudent.fullName);
+                                }
+                                checkChanges();
+                            } else {
+                                const processedBase64 = canvas.toDataURL('image/png');
+                                base64Photo = processedBase64;
+                                previewImg.src = processedBase64;
+                                checkChanges(); // Evaluate if save button should be enabled
+                            }
+                        };
+                        img.src = tempBase64;
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    base64Photo = currentStudent.photoUrl;
+                    if (currentStudent.photoUrl) {
+                        previewImg.src = currentStudent.photoUrl;
+                    } else {
+                        previewImg.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(currentStudent.fullName);
+                    }
+                    checkChanges();
+                }
+            });
+
+
+
+            // 3. Handle Form Submit
+            document.getElementById('updateForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Validate all fields first
+                let allValid = true;
+                const fields = [
+                    { id: 'fullName', type: 'name' },
+                    { id: 'birthdate', type: 'date' },
+                    { id: 'email', type: 'email' },
+                    { id: 'address', type: 'address' }
+                ];
+                fields.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    if (el && !validateField(el, f.type)) {
+                        allValid = false;
+                    }
+                });
+
+                if (!allValid) {
+                    showErrorPopup("Invalid Input", "Please correct the highlighted fields before submitting.");
+                    return;
+                }
+
+                const storedContactNumber = buildStoredContactNumber('contactNumber');
+                if (!storedContactNumber) return;
+
+                // Basic date validation on update
+                const birthInput = document.getElementById('birthdate');
+                const admissionInput = document.getElementById('admissionDate');
+                const today = new Date();
+                const birthDate = birthInput.value ? new Date(birthInput.value) : null;
+                const admissionDate = admissionInput.value ? new Date(admissionInput.value) : null;
+
+                if (birthDate && birthDate > today) {
+                    showErrorPopup("Invalid Profile", "Birthdate cannot be in the future.");
+                    return;
+                }
+                if (admissionDate && admissionDate > today) {
+                    showErrorPopup("Invalid Profile", "Admission date cannot be in the future.");
+                    return;
+                }
+                if (birthDate && admissionDate && admissionDate <= birthDate) {
+                    showErrorPopup("Invalid Profile", "Admission date must be after the birthdate.");
+                    return;
+                }
+
+                const updatedData = {
+                    fullName: document.getElementById('fullName').value,
+                    birthdate: document.getElementById('birthdate').value,
+                    contactNumber: storedContactNumber,
+                    email: document.getElementById('email').value,
+                    address: document.getElementById('address').value,
+                    program: document.getElementById('program').value,
+                    yearLevel: '1st Year',
+                    admissionDate: document.getElementById('admissionDate').value,
+                    photoUrl: base64Photo,
+                    idValidity: currentStudent.idValidity // Preserve permanent validity date
+                };
+
+                window.StudentDB.update(currentStudent.id, updatedData);
+                window.StudentDB.setActive(currentStudent.id); // Ensure it stays active after update
+
+                // Visual feedback using generalized popup
+                showSuccessPopup("Student information updated successfully!", () => {
+                    location.reload();
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
